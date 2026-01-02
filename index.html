@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Generador de Dirección</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.container {
+  background: #020617;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 0 20px #000;
+}
+h2 {
+  text-align: center;
+  color: #38bdf8;
+}
+select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 15px;
+}
+button {
+  background: #22c55e;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+.result {
+  margin-top: 15px;
+  background: #020617;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Generador de Dirección</h2>
+
+<select id="pais">
+  <option value="br">Brasil</option>
+  <option value="ve">Venezuela</option>
+  <option value="mx">México</option>
+  <option value="ar">Argentina</option>
+  <option value="co">Colombia</option>
+</select>
+
+<button onclick="generar()">Generar</button>
+
+<div class="result" id="resultado">
+Selecciona un país y presiona generar
+</div>
+
+<div class="footer">
+Uso educativo • Datos ficticios
+</div>
+</div>
+
+<script>
+function r(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generarCPF() {
+  let n = [];
+  for (let i = 0; i < 9; i++) n.push(Math.floor(Math.random() * 10));
+  let d1 = n.reduce((s, v, i) => s + v * (10 - i), 0) % 11;
+  d1 = d1 < 2 ? 0 : 11 - d1;
+  let d2 = [...n, d1].reduce((s, v, i) => s + v * (11 - i), 0) % 11;
+  d2 = d2 < 2 ? 0 : 11 - d2;
+  return n.join("") + d1 + d2;
+}
+
+function generar() {
+  let pais = document.getElementById("pais").value;
+  let d = {};
+
+  if (pais === "br") {
+    d = {
+      pais: "Brasil",
+      estado: r(["São Paulo", "Rio de Janeiro", "Minas Gerais"]),
+      ciudad: r(["São Paulo", "Campinas", "Niterói"]),
+      direccion: r(["Rua das Flores", "Av Paulista", "Rua Central"]),
+      numero: Math.floor(Math.random() * 999),
+      doc: generarCPF()
+    };
+  }
+
+  if (pais === "ve") {
+    d = {
+      pais: "Venezuela",
+      estado: r(["Distrito Capital", "Zulia", "Miranda"]),
+      ciudad: r(["Caracas", "Maracaibo", "Los Teques"]),
+      direccion: r(["Av Bolívar", "Calle Sucre", "Av Urdaneta"]),
+      numero: Math.floor(Math.random() * 999),
+      doc: "N/A"
+    };
+  }
+
+  if (pais === "mx") {
+    d = {
+      pais: "México",
+      estado: r(["CDMX", "Jalisco", "Nuevo León"]),
+      ciudad: r(["Guadalajara", "Monterrey", "Tlalpan"]),
+      direccion: r(["Av Reforma", "Calle Juárez", "Av Hidalgo"]),
+      numero: Math.floor(Math.random() * 999),
+      doc: "N/A"
+    };
+  }
+
+  if (pais === "ar") {
+    d = {
+      pais: "Argentina",
+      estado: r(["Buenos Aires", "Córdoba", "Santa Fe"]),
+      ciudad: r(["Rosario", "La Plata", "Córdoba"]),
+      direccion: r(["Av Corrientes", "Calle San Martín"]),
+      numero: Math.floor(Math.random() * 999),
+      doc: "N/A"
+    };
+  }
+
+  if (pais === "co") {
+    d = {
+      pais: "Colombia",
+      estado: r(["Bogotá", "Antioquia", "Valle del Cauca"]),
+      ciudad: r(["Bogotá", "Medellín", "Cali"]),
+      direccion: r(["Calle 10", "Carrera 7"]),
+      numero: Math.floor(Math.random() * 999),
+      doc: "N/A"
+    };
+  }
+
+  document.getElementById("resultado").innerHTML = `
+<b>País:</b> ${d.pais}<br>
+<b>Estado:</b> ${d.estado}<br>
+<b>Ciudad:</b> ${d.ciudad}<br>
+<b>Dirección:</b> ${d.direccion}<br>
+<b>Número:</b> ${d.numero}<br>
+<b>Documento:</b> ${d.doc}
+`;
+}
+</script>
+</body>
+</html>
